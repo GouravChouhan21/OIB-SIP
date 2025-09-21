@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="temperature.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Temperature Converter</h1>
+        <div class="converter-box">
+            <div class="input-group">
+                <input type="number" id="temperature" placeholder="Enter temperature" step="0.1">
+                <div class="unit-selection">
+                    <label>
+                        <input type="radio" name="from-unit" value="celsius" checked>
+                        Celsius
+                    </label>
+                    <label>
+                        <input type="radio" name="from-unit" value="fahrenheit">
+                        Fahrenheit
+                    </label>
+                    <label>
+                        <input type="radio" name="from-unit" value="kelvin">
+                        Kelvin
+                    </label>
+                </div>
+            </div>
+
+            <div class="arrow">➜</div>
+
+            <div class="output-group">
+                <div class="unit-selection">
+                    <label>
+                        <input type="radio" name="to-unit" value="fahrenheit" checked>
+                        Fahrenheit
+                    </label>
+                    <label>
+                        <input type="radio" name="to-unit" value="celsius">
+                        Celsius
+                    </label>
+                    <label>
+                        <input type="radio" name="to-unit" value="kelvin">
+                        Kelvin
+                    </label>
+                </div>
+            </div>
+
+            <button id="convert">Convert</button>
+
+            <div class="result" id="result">
+                <span class="result-value">--</span>
+                <span class="result-unit">°F</span>
+            </div>
+        </div>
+    </div>
+    <script src="temperature.js"></script>
+</body>
+</html>

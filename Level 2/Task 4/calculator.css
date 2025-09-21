@@ -1,0 +1,127 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(45deg, #2c3e50, #3498db);
+}
+
+.calculator {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 350px;
+}
+
+.display {
+  background: rgba(0, 0, 0, 0.75);
+  padding: 20px;
+  text-align: right;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.previous-operand {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.2rem;
+  min-height: 1.5rem;
+}
+
+.current-operand {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 300;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+button {
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 1.5rem;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+button:active {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(0.95);
+}
+
+.span-two {
+  grid-column: span 2;
+}
+
+.operation {
+  background: rgba(255, 255, 255, 0.6);
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.operation:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* Add responsive design for smaller screens */
+@media (max-width: 400px) {
+  .calculator {
+    width: 100%;
+    margin: 10px;
+    border-radius: 10px;
+  }
+
+  button {
+    padding: 1.25rem;
+    font-size: 1.2rem;
+  }
+
+  .display {
+    padding: 15px;
+  }
+
+  .current-operand {
+    font-size: 2rem;
+  }
+}
+
+/* Add animation for button press */
+@keyframes buttonPress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.button-press {
+  animation: buttonPress 0.15s ease;
+}

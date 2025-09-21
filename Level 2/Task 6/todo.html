@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="todo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Task Manager</h1>
+            <form id="task-form">
+                <div class="input-group">
+                    <input type="text" id="task-input" placeholder="Add a new task..." required>
+                    <button type="submit" class="add-btn">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </div>
+            </form>
+        </header>
+
+        <main>
+            <section class="task-section" id="pending-section">
+                <h2>Pending Tasks</h2>
+                <div class="task-list" id="pending-tasks">
+                    <!-- Pending tasks will be added here -->
+                </div>
+            </section>
+
+            <section class="task-section" id="completed-section">
+                <h2>Completed Tasks</h2>
+                <div class="task-list" id="completed-tasks">
+                    <!-- Completed tasks will be added here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Edit Task Modal -->
+        <div class="modal" id="edit-modal">
+            <div class="modal-content">
+                <h2>Edit Task</h2>
+                <input type="text" id="edit-input">
+                <div class="modal-buttons">
+                    <button id="save-edit" class="btn-primary">Save</button>
+                    <button id="cancel-edit" class="btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <template id="task-template">
+        <div class="task-item">
+            <div class="task-content">
+                <input type="checkbox" class="task-checkbox">
+                <div class="task-text">
+                    <p class="task-title"></p>
+                    <span class="task-time"></span>
+                </div>
+            </div>
+            <div class="task-actions">
+                <button class="edit-btn" title="Edit">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="delete-btn" title="Delete">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <script src="todo.js"></script>
+</body>
+</html>
